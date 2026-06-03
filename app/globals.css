@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -12,15 +13,90 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Override grab/grabbing cursors — they render as white on light tiles */
+.leaflet-grab,
+.leaflet-container {
+  cursor: zoom-in !important;
+}
+
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-container,
+.leaflet-dragging .leaflet-grab .leaflet-interactive {
+  cursor: grabbing !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+}
+
+/* Zoom control — dark buttons so they're visible over the light Voyager tile */
+.leaflet-bar {
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35) !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+  background-color: #080C14 !important;
+  color: #ffffff !important;
+  border-bottom-color: rgba(255,255,255,0.12) !important;
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.leaflet-bar a:hover {
+  background-color: #C9A84C !important;
+  color: #080C14 !important;
+}
+
+.leaflet-bar a.leaflet-disabled {
+  background-color: rgba(8,12,20,0.4) !important;
+  color: rgba(255,255,255,0.25) !important;
+  cursor: not-allowed;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D1220;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* Native select option background in dark theme */
+option {
+  background-color: #0D1220;
+  color: white;
 }
